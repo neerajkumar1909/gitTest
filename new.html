@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Journey Routers - Trip PDF</title>
+
+    <style>
+      @page {
+        size: A4;
+        margin: 0;
+      }
+
+      body {
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      .pdf-page {
+        width: 210mm;
+        height: 297mm;
+        position: relative;
+        overflow: hidden;
+        page-break-after: always;
+        background: #000;
+        color: #fff;
+      }
+
+      .footer {
+        position: absolute;
+        bottom: 18mm;
+        left: 0;
+        right: 0;
+        display: flex;
+        justify-content: space-evenly;
+        align-items: center;
+        font-size: 14px;
+      }
+
+      .divider {
+        width: 2px;
+        height: 40px;
+        background: #fff;
+      }
+
+      .page-header {
+        width: 210mm;
+        height: 65mm;
+        padding-bottom: 20mm;
+        background-repeat: no-repeat;
+        background-position: top center;
+        background-size: 100% auto;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- ================= PAGE 1 : COVER ================= -->
+    <div
+      class="pdf-page"
+      style="
+        background-image: url(&quot;https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/destination/DUBAI/Header.png&quot;);
+        background-size: cover;
+        background-position: center;
+      "
+    >
+      <a href="https://wa.me/{{customer.phone}}">
+        <img
+          src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/whatApp.png"
+          style="
+            position: absolute;
+            top: 80%;
+            left: 50%;
+            width: 18mm;
+            transform: translate(-50%, -50%);
+          "
+        />
+      </a>
+
+      <div class="footer">
+        <div style="display: flex; align-items: center">
+          <img
+            src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/callinglogo.png"
+            height="45"
+          />
+          <div style="margin-left: 8px">
+            Call for More Information<br />
+            +91 {{customer.phone}}
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div style="display: flex; align-items: center">
+          <img
+            src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/weblogo.png"
+            height="45"
+          />
+          <div style="margin-left: 8px">
+            Visit Us At<br />
+            www.journeyrouters.com
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= PAGE 2 : PACKAGE DETAILS ================= -->
+    <div
+      class="pdf-page"
+      style="
+        background-image: url(&quot;https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/destination/DUBAI/PackageDetails.png&quot;);
+        background-size: cover;
+        background-position: top;
+      "
+    >
+      <div
+        style="
+          position: absolute;
+          top: 100mm;
+          left: 20mm;
+          color: #05e0e9;
+          font-size: 18px;
+        "
+      >
+        TRIP ID :- {{trip.tripId}}
+      </div>
+
+      <div style="position: absolute; top: 115mm; left: 70mm; font-size: 16px">
+        Name<br />
+        Destination<br />
+        Date<br />
+        Duration<br />
+        Traveller
+      </div>
+
+      <div style="position: absolute; top: 115mm; left: 120mm; font-size: 16px">
+        {{customer.name}}<br />
+        Dubai<br />
+        {{trip.travelDate}}<br />
+        {{trip.days}} Days, {{trip.nights}} Nights<br />
+        {{trip.pax}} Adults
+      </div>
+
+      <div
+        style="
+          position: absolute;
+          top: 190mm;
+          left: 85mm;
+          text-align: center;
+          color: #000;
+        "
+      >
+        <div style="font-size: 18px">
+          {{trip.days}} Days, {{trip.nights}} Nights
+        </div>
+        <div>at just</div>
+        <div style="font-size: 26px; font-weight: bold">
+          {{pricing.currency}} {{pricing.totalCost}} /-
+        </div>
+        <div>{{pricing.priceType}}</div>
+      </div>
+
+      <!-- Footer -->
+      <div
+        style="
+          display: flex;
+          align-items: center;
+          justify-content: space-evenly;
+          font-size: 14px;
+          color: #ffffff;
+          width: 210mm;
+        "
+      >
+        <span>Follow Us At</span>
+
+        <a
+          href="https://www.instagram.com/journeyrouters/?hl=en"
+          target="_blank"
+        >
+          <img
+            src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/instagram.png"
+            alt="Instagram"
+            width="12mm"
+          />
+        </a>
+
+        <a href="https://www.facebook.com/JourneyRouters/" target="_blank">
+          <img
+            src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/facebook.png"
+            alt="Facebook"
+            width="12mm"
+          />
+        </a>
+
+        <a
+          href="https://in.linkedin.com/company/journeyrouters"
+          target="_blank"
+        >
+          <img
+            src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/linkedin.png"
+            alt="LinkedIn"
+            width="12mm"
+          />
+        </a>
+
+        <a href="https://twitter.com/JourneyRouters" target="_blank">
+          <img
+            src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/twiter.png"
+            alt="Twitter"
+            width="12mm"
+          />
+        </a>
+
+        <span>@journeyrouters</span>
+
+        <a href="https://wa.me/{{customer.phone}}" target="_blank">
+          <img
+            src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/whatApp.png"
+            alt="WhatsApp"
+            style="width: 18mm; margin-left: 5mm"
+          />
+        </a>
+      </div>
+    </div>
+
+    <!-- ================= PAGE 3 : INCLUSION / EXCLUSION ================= -->
+    <div class="pdf-page">
+      <div
+        class="page-header"
+        style="
+          background-image: url(&quot;https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/destination/DUBAI/InclusionExclusion.png&quot;);
+        "
+      ></div>
+
+      <div style="position: absolute; top: 55mm; left: 30mm; width: 70mm">
+        {{#each inclusions}}
+        <div>✔ {{this}}</div>
+        {{/each}}
+      </div>
+
+      <div style="position: absolute; top: 55mm; left: 120mm; width: 70mm">
+        {{#each exclusions}}
+        <div>✖ {{this}}</div>
+        {{/each}}
+      </div>
+    </div>
+
+    <!-- ================= PAGE 4 : GOOGLE REVIEWS ================= -->
+    <div
+      class="pdf-page"
+      style="
+        background-image: url(&quot;https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/jrgoogleReview.png&quot;);
+        background-size: cover;
+        background-position: center;
+      "
+    ></div>
+
+    <!-- ================= PAGE 5 : DAY WISE ITINERARY ================= -->
+    <div class="pdf-page">
+      <div
+        class="page-header"
+        style="
+          background-image: url(&quot;https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/destination/DUBAI/DayWiseItineary.png&quot;);
+        "
+      ></div>
+
+      <div style="position: absolute; top: 55mm; left: 30mm; font-size: 16px">
+        {{#each itinerary}}
+        <div>DAY {{day}} - {{title}}</div>
+        {{/each}}
+      </div>
+    </div>
+
+    <!-- ================= DETAIL ITINERARY ================= -->
+    {{#each itinerary}}
+    <div class="pdf-page">
+      <div
+        class="page-header"
+        style="
+          background-image: url(&quot;https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/destination/DUBAI/DetailItineary.png&quot;);
+        "
+      ></div>
+
+      <div style="position: absolute; top: 55mm; left: 25mm; width: 120mm">
+        <div style="color: yellow; font-weight: bold">
+          DAY {{day}} - {{title}}
+        </div>
+        <p style="font-size: 13px; line-height: 1.4">{{description}}</p>
+      </div>
+
+      {{#if image}}
+      <img
+        src="{{image}}"
+        style="
+          position: absolute;
+          right: 25mm;
+          top: 90mm;
+          width: 45mm;
+          height: 45mm;
+          border-radius: 50%;
+          object-fit: cover;
+        "
+      />
+      {{/if}}
+    </div>
+    {{/each}}
+
+    <!-- ================= HOTELS ================= -->
+    {{#if flags.hasHotels}} {{#each hotels}}
+    <div class="pdf-page">
+      <div
+        class="page-header"
+        style="
+          background-image: url(&quot;https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/hotel_header.png&quot;);
+        "
+      ></div>
+
+      <div style="position: absolute; top: 55mm; left: 30mm">
+        <h3 style="color: #f4c430">Stay at {{city}}</h3>
+        Hotel - {{name}}<br />
+        Room - {{roomType}}<br />
+        Category - {{category}} Star<br />
+        Check-in - {{checkInDate}}<br />
+        Check-out - {{checkOutDate}}
+      </div>
+    </div>
+    {{/each}} {{/if}}
+
+    <!-- ================= PAYMENT ================= -->
+    <div
+      class="pdf-page"
+      style="
+        background-image: url(&quot;https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/payment.png&quot;);
+        background-size: cover;
+        background-position: center;
+      "
+    ></div>
+
+    <!-- ================= CANCELLATION ================= -->
+    <div
+      class="pdf-page"
+      style="
+        background-image: url(&quot;https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/CancellationDUBAI.png&quot;);
+        background-size: cover;
+        background-position: center;
+      "
+    ></div>
+
+    <!-- ================= ABOUT ================= -->
+    <div
+      class="pdf-page"
+      style="
+        background-image: url(&quot;https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/about.png&quot;);
+        background-size: cover;
+        background-position: center;
+      "
+    ></div>
+  </body>
+</html>

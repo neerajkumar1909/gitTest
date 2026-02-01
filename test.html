@@ -1,0 +1,917 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Journey Routers - Trip PDF</title>
+
+    <style>
+        @page {
+            size: A4;
+            margin: 0;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .pdf-page {
+            width: 210mm;
+            height: 297mm;
+            position: relative;
+            overflow: hidden;
+            page-break-after: always;
+            background: #000;
+            color: #fff;
+        }
+
+        .itinerary-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20mm;
+            break-inside: avoid;
+            left: 10mm;
+        }
+
+        .itinerary-group {
+            display: flex;
+            flex-direction: column;
+            gap: 20mm;
+        }
+
+        .pdf-footer {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            font-size: 14px;
+            color: white;
+        }
+
+        .footer {
+            position: absolute;
+            bottom: 18mm;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+        }
+
+        .divider {
+            width: 2px;
+            height: 40px;
+            background: #fff;
+        }
+
+        .page-header {
+            width: 210mm;
+            height: 65mm;
+            padding-bottom: 20mm;
+            background-repeat: no-repeat;
+            background-position: top center;
+            background-size: 100% auto;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ================= PAGE 1 : COVER ================= -->
+    <div class="pdf-page" style="
+      width: 210mm;
+      height: 297mm;
+        background-image:url('https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/destination/DUBAI/Header.png');
+        background-size: cover;
+        background-position: center;
+        position: relative;
+      ">
+        <a href="https://wa.me/9821163506">
+            <img src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/whatApp.png" style="
+            position: absolute;
+            top: 83%;
+            left: 47%;
+            width: 20mm;
+            transform: translate(-50%, -50%);
+          " />
+        </a>
+
+        <div class="footer">
+            <div style="display: flex; align-items: center">
+                <img src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/callinglogo.png"
+                    height="60" />
+                <div style="margin-left: 20px; font-size: 18px; font-weight: normal">
+                    Call for More Information<br />
+                    +91 9821163506
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div style="display: flex; align-items: center">
+                <img src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/weblogo.png"
+                    height="50" />
+                <div style="margin-left: 0px; font-size: 18px">
+                    Visit Us At<br />
+                    www.journeyrouters.com
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= PAGE 2 : PACKAGE DETAILS ================= -->
+    <div class="pdf-page" style="
+        background-image:url('https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/destination/DUBAI/PackageDetails.png'); 
+        background-size: cover;
+        background-position: top;
+      ">
+        <div style="
+          position: absolute;
+          top: 100mm;
+          left: 13mm;
+          color: #05e0e9;
+          font-size: 32px;
+          font-weight: normal;
+        ">
+            TRIP ID :- 2327143506
+        </div>
+
+        <div style="position: absolute; top: 118mm; left: 57mm; font-size: 1.5rem">
+            Name<br />
+            Destination<br />
+            Date<br />
+            Duration<br />
+            Traveller
+        </div>
+
+        <div style="position: absolute; top: 118mm; left: 104mm; font-size: 1.5rem">
+            - Dubai<br />
+            - Dubai<br />
+            - 2026-02-06<br />
+            - 5 Days, 4 Nights<br />
+            - 2 Adults
+        </div>
+
+        <div style="
+          position: absolute;
+          top: 205mm;
+          left: 79mm;
+          text-align: center;
+          color: #000;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          font-weight: 500;
+        ">
+            <div style="font-size: 28px">
+                5 Days, 4 Nights
+            </div>
+            <div style="font-size: 26px">at just</div>
+            <div style="font-size: 30px">
+                INR 61500 /-
+            </div>
+            <div style="font-size: 25px; font-weight: normal">
+                Per Person
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div style="
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 14px;
+          color: #ffffff;
+          width: 210mm;
+          margin-top: 282mm;
+          gap: 18px;
+        ">
+            <span style="color: #000; font-size: 18px; font-weight: normal">Follow Us At</span>
+            <a href="https://www.instagram.com/journeyrouters/?hl=en" target="_blank">
+                <img src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/instagram.png"
+                    alt="Instagram" width="35mm" />
+            </a>
+
+            <a href="https://www.facebook.com/JourneyRouters/" target="_blank">
+                <img src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/facebook.png"
+                    alt="Facebook" width="35mm" />
+            </a>
+
+            <a href="https://in.linkedin.com/company/journeyrouters" target="_blank">
+                <img src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/linkedin.png"
+                    alt="LinkedIn" width="35mm" />
+            </a>
+
+            <a href="https://twitter.com/JourneyRouters" target="_blank">
+                <img src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/twiter.png"
+                    alt="Twitter" width="35mm" />
+            </a>
+
+            <span style="color: black; font-size: 18px">@journeyrouters</span>
+
+            <a href="https://wa.me/9821163506" target="_blank">
+                <img src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/whatApp.png"
+                    alt="WhatsApp" style="width: 18mm; margin-left: 5mm" />
+            </a>
+        </div>
+    </div>
+
+    <!-- ================= PAGE 3 : INCLUSION / EXCLUSION ================= -->
+    <div class="pdf-page">
+        <div style="
+          background-image:url('https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/destination/DUBAI/InclusionExclusion.png'); 
+
+        " class="page-header"></div>
+
+        <div style="display: flex; justify-content: space-evenly">
+            <span style="font-size: 50px; font-weight: 200">Inclusion</span>
+            <span style="font-size: 50px; font-weight: 200">Exclusion</span>
+        </div>
+
+        <div style="
+          position: absolute;
+          left: 30mm;
+          margin-top: 20px;
+          width: 70mm;
+          border-right: 4px solid white;
+        ">
+            <div style="font-size: 25px; display: flex; align-items: center">
+                - Accomodation
+            </div>
+            <div style="font-size: 25px; display: flex; align-items: center">
+                - Breakfast
+            </div>
+            <div style="font-size: 25px; display: flex; align-items: center">
+                - Cab
+            </div>
+            <div style="font-size: 25px; display: flex; align-items: center">
+                - SightSeeing
+            </div>
+            <div style="font-size: 25px; display: flex; align-items: center">
+                - Visa
+            </div>
+        </div>
+
+        <div style="position: absolute; left: 120mm; margin-top: 20px; width: 70mm">
+            <div style="font-size: 25px; display: flex; align-items: center">
+                - Dinner
+            </div>
+            <div style="font-size: 25px; display: flex; align-items: center">
+                - Flights
+            </div>
+            <div style="font-size: 25px; display: flex; align-items: center">
+                - Lunch
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div style="
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 14px;
+          color: #ffffff;
+          width: 210mm;
+          margin-top: 260mm;
+          gap: 18px;
+        ">
+            <span style="color: white; font-size: 18px; font-weight: normal">Follow Us At</span>
+            <a href="https://www.instagram.com/journeyrouters/?hl=en" target="_blank">
+                <img src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/instagram.png"
+                    alt="Instagram" width="35mm" />
+            </a>
+
+            <a href="https://www.facebook.com/JourneyRouters/" target="_blank">
+                <img src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/facebook.png"
+                    alt="Facebook" width="35mm" />
+            </a>
+
+            <a href="https://in.linkedin.com/company/journeyrouters" target="_blank">
+                <img src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/linkedin.png"
+                    alt="LinkedIn" width="35mm" />
+            </a>
+
+            <a href="https://twitter.com/JourneyRouters" target="_blank">
+                <img src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/twiter.png"
+                    alt="Twitter" width="35mm" />
+            </a>
+
+            <span style="color: white; font-size: 18px">@journeyrouters</span>
+
+            <a href="https://wa.me/9821163506" target="_blank">
+                <img src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/whatApp.png"
+                    alt="WhatsApp" style="width: 18mm; margin-left: 5mm; z-index: 999" />
+            </a>
+        </div>
+    </div>
+
+    <!-- ================= PAGE 4 : GOOGLE REVIEWS ================= -->
+    <div class="pdf-page" style="
+        width: 210mm;
+        height: 297mm;
+        object-fit: cover;
+        background-size: cover;
+        background-position: center;
+        background-image: url(&quot;https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/about.png&quot;); 
+      ">
+        <!-- Footer -->
+        <div style="
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 14px;
+          color: #ffffff;
+          width: 210mm;
+          gap: 18px;
+          background: none;
+          margin-top: 283mm;
+        ">
+            <span style="color: #000; font-size: 18px; font-weight: normal">Follow Us At</span>
+            <a href="https://www.instagram.com/journeyrouters/?hl=en" target="_blank">
+                <img src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/instagram.png"
+                    alt="Instagram" width="35mm" />
+            </a>
+
+            <a href="https://www.facebook.com/JourneyRouters/" target="_blank">
+                <img src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/facebook.png"
+                    alt="Facebook" width="35mm" />
+            </a>
+
+            <a href="https://in.linkedin.com/company/journeyrouters" target="_blank">
+                <img src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/linkedin.png"
+                    alt="LinkedIn" width="35mm" />
+            </a>
+
+            <a href="https://twitter.com/JourneyRouters" target="_blank">
+                <img src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/twiter.png"
+                    alt="Twitter" width="35mm" />
+            </a>
+
+            <span style="color: black; font-size: 18px">@journeyrouters</span>
+
+            <a href="https://wa.me/9821163506" target="_blank">
+                <img src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/whatApp.png"
+                    alt="WhatsApp" style="width: 18mm; margin-left: 5mm; z-index: 999" />
+            </a>
+        </div>
+    </div>
+
+    <!-- ================= PAGE 5 : DAY WISE ITINERARY ================= -->
+    <div class="pdf-page">
+        <div class="page-header" style="
+          width: 210mm;
+          object-fit: cover;
+          background-image:url('https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/destination/DUBAI/DayWiseItineary.png');
+        "></div>
+
+        <div style="
+          position: absolute;
+          top: 77mm;
+          left: 10mm;
+          font-size: 16px;
+          display: flex;
+          flex-direction: column;
+          gap: 20px;
+        ">
+            <span style="font-size: 4rem; font-weight: bold">Day Wise Itinerary</span><br />
+            <div style="display: flex; gap: 20px; font-size: 25px">
+                <p style="text-wrap: nowrap;">DAY 1</p>
+                <p>-</p>
+                <p>ARRIVAL + MARINA CRUISE WITH DINNER</p>
+            </div>
+            <div style="display: flex; gap: 20px; font-size: 25px">
+                <p style="text-wrap: nowrap;">DAY 2</p>
+                <p>-</p>
+                <p>DUBAI CITY TOUR + PALM MONORAIL RIDE + DUBAI MALL + BURJ KHALIFA 124 FLOOR (NON PRIME HOURS)</p>
+            </div>
+            <div style="display: flex; gap: 20px; font-size: 25px">
+                <p style="text-wrap: nowrap;">DAY 3</p>
+                <p>-</p>
+                <p>DESERT SAFARI WITH BBQ DINNER</p>
+            </div>
+            <div style="display: flex; gap: 20px; font-size: 25px">
+                <p style="text-wrap: nowrap;">DAY 4</p>
+                <p>-</p>
+                <p>ABU DHABI CITY TOUR + FERRARI WORLD</p>
+            </div>
+            <div style="display: flex; gap: 20px; font-size: 25px">
+                <p style="text-wrap: nowrap;">DAY 5</p>
+                <p>-</p>
+                <p>DEPARTURE TO INDIA FROM DUBAI</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div style="
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 14px;
+          color: #ffffff;
+          width: 210mm;
+          gap: 18px;
+          background: none;
+          margin-top: 280mm;
+        ">
+            <span style="color: white; font-size: 18px; font-weight: normal">Follow Us At</span>
+            <a href="https://www.instagram.com/journeyrouters/?hl=en" target="_blank">
+                <img src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/instagram.png"
+                    alt="Instagram" width="35mm" />
+            </a>
+
+            <a href="https://www.facebook.com/JourneyRouters/" target="_blank">
+                <img src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/facebook.png"
+                    alt="Facebook" width="35mm" />
+            </a>
+
+            <a href="https://in.linkedin.com/company/journeyrouters" target="_blank">
+                <img src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/linkedin.png"
+                    alt="LinkedIn" width="35mm" />
+            </a>
+
+            <a href="https://twitter.com/JourneyRouters" target="_blank">
+                <img src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/twiter.png"
+                    alt="Twitter" width="35mm" />
+            </a>
+
+            <span style="color: white; font-size: 18px">@journeyrouters</span>
+
+            <a href="https://wa.me/9821163506" target="_blank">
+                <img src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/whatApp.png"
+                    alt="WhatsApp" style="width: 18mm; margin-left: 5mm; z-index: 999" />
+            </a>
+        </div>
+    </div>
+
+    <!-- ================= DETAIL ITINERARY ================= -->
+
+       
+    <div class="pdf-page">
+        <!-- Header -->
+        <div class="page-header" style="
+           background-image:url('https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/destination/DUBAI/DetailItineary.png'); 
+
+            "></div>
+
+        <span style="
+          font-size: 3.4rem;
+          font-weight: bold;
+          position: relative;
+          bottom: 30px;
+          left: 40px;
+        ">Detail Itinerary</span>
+
+        <div class="itinerary-group">
+
+            <!-- Itinerary item -->
+            <div class="itinerary-item">
+                <img src="https://packageimage.s3.ap-south-1.amazonaws.com/Dubai/image_1737803538.jpg" style="
+              width: 50mm;
+              height: 50mm;
+              border-radius: 50%;
+              object-fit: cover;
+              flex-shrink: 0;
+              position: relative;
+              left: 11mm;
+            " />
+
+                <div style="
+              display: flex;
+              flex-direction: column;
+              gap: 6mm;
+              width: 150mm;
+            ">
+                    <div style="color: yellow; font-weight: bold; font-size: 20px">
+                        DAY 1 - ARRIVAL + MARINA CRUISE WITH DINNER
+                    </div>
+                    <p style="font-size: 18px; line-height: 1.4; margin: 0">
+                        Upon Your Arrival, An Agents Representative Will Escort You.
+From The..
+Airport And Drop You At Your Hotel..
+Once You Reach Your Hotel In Dubai,..
+Complete Your Quick Registration Process And Head To Your.
+Room Take Some..
+Rest..
+Later In Evening You Can Proceed For Marina Cruise With.
+Dinner..
+                    </p>
+                </div>
+            </div>
+
+                
+            <!-- Itinerary item -->
+            <div class="itinerary-item">
+                <img src="https://packageimage.s3.ap-south-1.amazonaws.com/Dubai/image_1740382154.jpg" style="
+              width: 50mm;
+              height: 50mm;
+              border-radius: 50%;
+              object-fit: cover;
+              flex-shrink: 0;
+              position: relative;
+              left: 11mm;
+            " />
+
+                <div style="
+              display: flex;
+              flex-direction: column;
+              gap: 6mm;
+              width: 150mm;
+            ">
+                    <div style="color: yellow; font-weight: bold; font-size: 20px">
+                        DAY 2 - DUBAI CITY TOUR + PALM MONORAIL RIDE + DUBAI MALL + BURJ KHALIFA 124 FLOOR (NON PRIME HOURS)
+                    </div>
+                    <p style="font-size: 18px; line-height: 1.4; margin: 0">
+                        Post A Tempting Breakfast, Set Out On A Refreshing Half-day.
+Dubai City Tour..
+Dubai Day..
+City Tour Includes Meena Bazar, Gold Soul, Stop Through The.
+Jumeirah Beach..
+For 10-15 Min (For Photoshoot) Passing Through The The Atlantis.
+The Palm..
+And View Of Burj Al Arab..
+And After That You Can Proceed For Burj Khalifa 124 Or 125 Floor..
+(nonprime Hours) Behold Breathtaking Birds Eye Views Of The.
+Dubai City..
+From Atop The Towering Burj Khalifa That Shall Make You Feel.
+Like Youre..
+Looking Down From The Heavens Itself..
+Shop At Dubais World Class..
+Shopping Malls...
+                    </p>
+                </div>
+            </div>
+
+             
+        </div>
+
+        <!-- Footer -->
+    </div>
+       
+    <div class="pdf-page">
+        <!-- Header -->
+        <div class="page-header" style="
+           background-image:url('https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/destination/DUBAI/DetailItineary.png'); 
+
+            "></div>
+
+        <span style="
+          font-size: 3.4rem;
+          font-weight: bold;
+          position: relative;
+          bottom: 30px;
+          left: 40px;
+        ">Detail Itinerary</span>
+
+        <div class="itinerary-group">
+
+            <!-- Itinerary item -->
+            <div class="itinerary-item">
+                <img src="https://packageimage.s3.ap-south-1.amazonaws.com/Dubai/image_1737801471.jpg" style="
+              width: 50mm;
+              height: 50mm;
+              border-radius: 50%;
+              object-fit: cover;
+              flex-shrink: 0;
+              position: relative;
+              left: 11mm;
+            " />
+
+                <div style="
+              display: flex;
+              flex-direction: column;
+              gap: 6mm;
+              width: 150mm;
+            ">
+                    <div style="color: yellow; font-weight: bold; font-size: 20px">
+                        DAY 3 - DESERT SAFARI WITH BBQ DINNER
+                    </div>
+                    <p style="font-size: 18px; line-height: 1.4; margin: 0">
+                        Later In Noon Proceed For An Adventure Packed Desert Safari..
+Indulge In..
+Exhilarating Desert Activities And Watch Awesome Cultural.
+Performances Like..
+Belly Dance, Tanura Show, And The Fire Show By Trained.
+Artists Which Shall..
+Make Your Dubai Holiday All The More Exciting..
+Savor A Lavish Spread Of..
+The Most Mouth-watering Middle Eastern Cuisines Laid Out For.
+You On The..
+Cool, Silky Smooth Sands Under The Blanket Of Stars..
+Indulge In Some Mighty..
+Off Roading And Return To Your Hotel..
+Call Off This Adventurous Day Of YourDubai Vacation With A.
+Refreshing Sleep..
+                    </p>
+                </div>
+            </div>
+
+                
+            <!-- Itinerary item -->
+            <div class="itinerary-item">
+                <img src="https://packageimage.s3.ap-south-1.amazonaws.com/Dubai/image_1737802688.jpg" style="
+              width: 50mm;
+              height: 50mm;
+              border-radius: 50%;
+              object-fit: cover;
+              flex-shrink: 0;
+              position: relative;
+              left: 11mm;
+            " />
+
+                <div style="
+              display: flex;
+              flex-direction: column;
+              gap: 6mm;
+              width: 150mm;
+            ">
+                    <div style="color: yellow; font-weight: bold; font-size: 20px">
+                        DAY 4 - ABU DHABI CITY TOUR + FERRARI WORLD
+                    </div>
+                    <p style="font-size: 18px; line-height: 1.4; margin: 0">
+                        Enjoy A Hearty Breakfast At Your Hotel And Leave For A Full-day.
+Abu Dhabi..
+City Tour..
+Wander Through The Ancient Realms Of The City That The.
+Emirati..
+People Have Still Preserved, As Well The Posh Contemporary.
+Settings That Are..
+In Complete Contrast To The Former..
+Later, Get To Ferrari World Theme Park,..
+One Of The Prominent Tourist Attractions In Dubai, And Indulge In.
+A Number..
+Of Thrilling Attractions..
+Race Your Opponents In Exhilarating In Challenging..
+F1 Races Or Engage In Exciting Rides Thatll Leave You Asking.
+For More..
+Post Dinner, Return To Your Hotel And Have A Good Nights.
+Sleep.
+
+                    </p>
+                </div>
+            </div>
+
+             
+        </div>
+
+        <!-- Footer -->
+    </div>
+       
+    <div class="pdf-page">
+        <!-- Header -->
+        <div class="page-header" style="
+           background-image:url('https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/destination/DUBAI/DetailItineary.png'); 
+
+            "></div>
+
+        <span style="
+          font-size: 3.4rem;
+          font-weight: bold;
+          position: relative;
+          bottom: 30px;
+          left: 40px;
+        ">Detail Itinerary</span>
+
+        <div class="itinerary-group">
+
+            <!-- Itinerary item -->
+            <div class="itinerary-item">
+                <img src="https://packageimage.s3.ap-south-1.amazonaws.com/Dubai/image_1740376413.jpg" style="
+              width: 50mm;
+              height: 50mm;
+              border-radius: 50%;
+              object-fit: cover;
+              flex-shrink: 0;
+              position: relative;
+              left: 11mm;
+            " />
+
+                <div style="
+              display: flex;
+              flex-direction: column;
+              gap: 6mm;
+              width: 150mm;
+            ">
+                    <div style="color: yellow; font-weight: bold; font-size: 20px">
+                        DAY 5 - DEPARTURE TO INDIA FROM DUBAI
+                    </div>
+                    <p style="font-size: 18px; line-height: 1.4; margin: 0">
+                        After Breakfast Leave For Airport With Beautiful Memories..
+                    </p>
+                </div>
+            </div>
+
+             
+        </div>
+
+        <!-- Footer -->
+    </div>
+     
+    <!-- ================= END DETAIL ITINERARY ================= -->
+
+    <!-- ================= HOTELS ================= -->
+
+    <div class="pdf-page">
+
+        <!-- Header -->
+        <div class="page-header"
+            style="background-image:url('https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/hotel_header.png');">
+        </div>
+
+        <span style="
+      color: white;
+      font-size: 4.2rem;
+      font-weight: bold;
+      margin-left: 40px;
+      margin-top: 10mm;
+      display: block;
+    ">
+            Accommodation
+        </span>
+
+        <!-- CONTENT AREA -->
+        <div style="
+      padding: 20mm 40mm;
+      display: flex;
+      flex-direction: column;
+      gap: 12mm;
+    ">
+
+            <div style="display: flex; flex-direction: column; gap: 4mm;">
+                <span style="color: yellow; font-size: 1.5rem;">
+                    Stay at DUBAI
+                </span>
+
+                <span style="font-size: 1.5rem;">Hotel - CITYMAX</span>
+                <span style="font-size: 1.5rem;">Room - STANDARD ROOM</span>
+                <span style="font-size: 1.5rem;">
+                    Category - 3 Star
+                </span>
+
+                <span style="font-size: 1.5rem; color: rgb(88,255,227);">
+                    Check-in - 2026-02-06
+                </span>
+                <span style="font-size: 1.5rem; color: rgb(88,255,227);">
+                    Check-out - 2026-02-10
+                </span>
+            </div>
+
+        </div>
+        <!-- Footer -->
+        <!-- ================= END HOTELS ================= -->
+
+        <!-- ================= PAYMENT ================= -->
+        <div class="pdf-page" 
+        style="
+        width: 210mm;
+        height: 297mm;
+        object-fit: cover;
+        background-size: cover;
+        /* background-position: center; */
+        background-image: url(&quot;https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/payment.png&quot;);
+      ">
+            <!-- Footer -->
+            <div style="
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 14px;
+          color: #ffffff;
+          width: 210mm;
+          gap: 18px;
+          margin-top: 283mm;
+        ">
+                <span style="color: #000; font-size: 18px; font-weight: normal">Follow Us At</span>
+                <a href="https://www.instagram.com/journeyrouters/?hl=en" target="_blank">
+                    <img src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/instagram.png"
+                        alt="Instagram" width="35mm" />
+                </a>
+
+                <a href="https://www.facebook.com/JourneyRouters/" target="_blank">
+                    <img src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/facebook.png"
+                        alt="Facebook" width="35mm" />
+                </a>
+
+                <a href="https://in.linkedin.com/company/journeyrouters" target="_blank">
+                    <img src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/linkedin.png"
+                        alt="LinkedIn" width="35mm" />
+                </a>
+
+                <a href="https://twitter.com/JourneyRouters" target="_blank">
+                    <img src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/twiter.png"
+                        alt="Twitter" width="35mm" />
+                </a>
+
+                <span style="color: #000; font-size: 18px">@journeyrouters</span>
+
+                <a href="https://wa.me/9821163506" target="_blank">
+                    <img src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/whatApp.png"
+                        alt="WhatsApp" style="width: 18mm; margin-left: 5mm; z-index: 999" />
+                </a>
+            </div>
+        </div>
+
+        <!-- ================= CANCELLATION ================= -->
+        <div class="pdf-page" style="
+       width: 210mm;
+        height: 297mm;
+        object-fit: cover;
+        background-size: cover;
+        background-position: center;
+        background-image:url('https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/destination/DUBAI/CancellationDubai.png');
+     
+      ">
+            <!-- Footer -->
+            <div style="
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 14px;
+          color: #ffffff;
+          width: 210mm;
+          gap: 18px;
+          margin-top: 283mm;
+        ">
+                <span style="color: #000; font-size: 18px; font-weight: normal">Follow Us At</span>
+                <a href="https://www.instagram.com/journeyrouters/?hl=en" target="_blank">
+                    <img src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/instagram.png"
+                        alt="Instagram" width="35mm" />
+                </a>
+
+                <a href="https://www.facebook.com/JourneyRouters/" target="_blank">
+                    <img src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/facebook.png"
+                        alt="Facebook" width="35mm" />
+                </a>
+
+                <a href="https://in.linkedin.com/company/journeyrouters" target="_blank">
+                    <img src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/linkedin.png"
+                        alt="LinkedIn" width="35mm" />
+                </a>
+
+                <a href="https://twitter.com/JourneyRouters" target="_blank">
+                    <img src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/twiter.png"
+                        alt="Twitter" width="35mm" />
+                </a>
+
+                <span style="color: #000; font-size: 18px">@journeyrouters</span>
+
+                <a href="https://wa.me/9821163506" target="_blank">
+                    <img src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/whatApp.png"
+                        alt="WhatsApp" style="width: 18mm; margin-left: 5mm; z-index: 999" />
+                </a>
+            </div>
+        </div>
+
+        <!-- ================= ABOUT ================= -->
+        <div class="pdf-page" style="
+        width: 210mm;
+        height: 297mm;
+        object-fit: cover;
+        background-size: cover;
+        background-position: center;
+        background-image: url(&quot;https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/about.png&quot;);
+      ">
+            <!-- Footer -->
+            <div style="
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 14px;
+          color: #ffffff;
+          width: 210mm;
+          gap: 18px;
+          margin-top: 284mm;
+        ">
+                <span style="color: #000; font-size: 18px; font-weight: normal">Follow Us At</span>
+                <a href="https://www.instagram.com/journeyrouters/?hl=en" target="_blank">
+                    <img src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/instagram.png"
+                        alt="Instagram" width="35mm" />
+                </a>
+
+                <a href="https://www.facebook.com/JourneyRouters/" target="_blank">
+                    <img src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/facebook.png"
+                        alt="Facebook" width="35mm" />
+                </a>
+
+                <a href="https://in.linkedin.com/company/journeyrouters" target="_blank">
+                    <img src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/linkedin.png"
+                        alt="LinkedIn" width="35mm" />
+                </a>
+
+                <a href="https://twitter.com/JourneyRouters" target="_blank">
+                    <img src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/twiter.png"
+                        alt="Twitter" width="35mm" />
+                </a>
+
+                <span style="color: #000; font-size: 18px">@journeyrouters</span>
+
+                <a href="https://wa.me/9821163506" target="_blank">
+                    <img src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/whatApp.png"
+                        alt="WhatsApp" style="width: 18mm; margin-left: 5mm; z-index: 999" />
+                </a>
+            </div>
+        </div>
+</body>
+
+</html>

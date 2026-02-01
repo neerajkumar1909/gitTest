@@ -1,0 +1,958 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Journey Routers - Trip PDF</title>
+
+    <style>
+      @page {
+        size: A4;
+        margin: 0;
+      }
+
+      body {
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      .pdf-page {
+        width: 210mm;
+        height: 297mm;
+        position: relative;
+        overflow: hidden;
+        page-break-after: always;
+        background: #000;
+        color: #fff;
+      }
+
+      .footer {
+        position: absolute;
+        bottom: 18mm;
+        left: 0;
+        right: 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 14px;
+      }
+
+      .divider {
+        width: 2px;
+        height: 40px;
+        background: #fff;
+      }
+
+      .page-header {
+        width: 210mm;
+        height: 65mm;
+        padding-bottom: 20mm;
+        background-repeat: no-repeat;
+        background-position: top center;
+        background-size: 100% auto;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- ================= PAGE 1 : COVER ================= -->
+    <div
+      class="pdf-page"
+      style="
+      width: 210mm;
+      height: 297mm;
+        background-image: url(&quot;https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/destination/DUBAI/Header.png&quot;);
+        background-size: cover;
+        background-position: center;
+        position: relative;
+      "
+    >
+      <a href="https://wa.me/{{customer.phone}}">
+        <img
+          src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/whatApp.png"
+          style="
+            position: absolute;
+            top: 83%;
+            left: 47%;
+            width: 20mm;
+            transform: translate(-50%, -50%);
+          "
+        />
+      </a>
+
+      <div class="footer">
+        <div style="display: flex; align-items: center">
+          <img
+            src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/callinglogo.png"
+            height="60"
+          />
+          <div style="margin-left: 20px; font-size: 18px; font-weight: normal;">
+            Call for More Information<br />
+            +91 {{customer.phone}}
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div style="display: flex; align-items: center">
+          <img
+            src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/weblogo.png"
+            height="50"
+          />
+          <div style="margin-left: 0px; font-size: 18px">
+            Visit Us At<br />
+            www.journeyrouters.com
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= PAGE 2 : PACKAGE DETAILS ================= -->
+    <div
+      class="pdf-page"
+      style="
+        background-image: url(&quot;https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/destination/DUBAI/PackageDetails.png&quot;);
+        background-size: cover;
+        background-position: top;
+      "
+    >
+      <div
+        style="
+          position: absolute;
+          top: 100mm;
+          left: 8mm;
+          color: #05e0e9;
+          font-size: 32px;
+          font-weight: normal;
+        "
+      >
+        TRIP ID :- {{trip.tripId}}
+      </div>
+
+      <div
+        style="position: absolute; top: 118mm; left: 53mm; font-size: 1.5rem"
+      >
+        Name<br />
+        Destination<br />
+        Date<br />
+        Duration<br />
+        Traveller
+      </div>
+
+      <div
+        style="position: absolute; top: 118mm; left: 100mm; font-size: 1.5rem"
+      >
+        - {{customer.name}}<br />
+        - Dubai<br />
+        - {{trip.travelDate}}<br />
+        - {{trip.days}} Days, {{trip.nights}} Nights<br />
+        - {{trip.pax}} Adults
+      </div>
+
+      <div
+        style="
+          position: absolute;
+          top: 210mm;
+          left: 60mm;
+          text-align: center;
+          color: #000;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+        "
+      >
+        <div style="font-size: 26px">
+          {{trip.days}} Days, {{trip.nights}} Nights
+        </div>
+        <div style="font-size: 24px;">at just</div>
+        <div style="font-size: 28px; font-weight: 200">
+          {{pricing.currency}} {{pricing.totalCost}} /-
+        </div>
+        <div style="font-size: 25px; font-weight: normal;">{{pricing.priceType}}</div>
+      </div>
+
+      <!-- Footer -->
+      <div
+        style="
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 14px;
+          color: #ffffff;
+          width: 210mm;
+          margin-top: 282mm;
+          gap: 18px;
+        "
+      >
+        <span style="color: #000; font-size: 18px; font-weight: normal"
+          >Follow Us At</span
+        >
+        <a
+          href="https://www.instagram.com/journeyrouters/?hl=en"
+          target="_blank"
+        >
+          <img
+            src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/instagram.png"
+            alt="Instagram"
+            width="35mm"
+          />
+        </a>
+
+        <a href="https://www.facebook.com/JourneyRouters/" target="_blank">
+          <img
+            src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/facebook.png"
+            alt="Facebook"
+            width="35mm"
+          />
+        </a>
+
+        <a
+          href="https://in.linkedin.com/company/journeyrouters"
+          target="_blank"
+        >
+          <img
+            src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/linkedin.png"
+            alt="LinkedIn"
+            width="35mm"
+          />
+        </a>
+
+        <a href="https://twitter.com/JourneyRouters" target="_blank">
+          <img
+            src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/twiter.png"
+            alt="Twitter"
+            width="35mm"
+          />
+        </a>
+
+        <span style="color: black; font-size: 18px">@journeyrouters</span>
+
+        <a href="https://wa.me/{{customer.phone}}" target="_blank">
+          <img
+            src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/whatApp.png"
+            alt="WhatsApp"
+            style="width: 18mm; margin-left: 5mm;"
+          />
+        </a>
+      </div>
+    </div>
+
+    <!-- ================= PAGE 3 : INCLUSION / EXCLUSION ================= -->
+    <div class="pdf-page">
+      <div
+        style="
+          background-image: url(&quot;https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/destination/DUBAI/InclusionExclusion.png&quot;);
+        "
+        class="page-header"
+      ></div>
+
+      <div style="display: flex; justify-content: space-evenly">
+        <span style="font-size: 50px; font-weight: 200">Inclusion</span>
+        <span style="font-size: 50px; font-weight: 200">Exclusion</span>
+      </div>
+
+      <divite
+        style="position: absolute; left: 30mm; margin-top: 20px; width: 70mm; border-right: 4px solid white;"
+      >
+        {{#each inclusions}}
+        <div style="font-size: 25px; display: flex; align-items: center;">✔ {{this}}</div>
+        <span style="font-size: 18px">- {{/each}}</span>
+      </divite>
+
+      <div
+        style="position: absolute; left: 120mm; margin-top: 20px; width: 70mm"
+      >
+        {{#each exclusions}}
+        <div style="font-size: 25px;display: flex; align-items: center;">✖ {{this}}</div>
+        <span style="font-size: 18px">- {{/each}}</span>
+      </div>
+
+      <!-- Footer -->
+      <div
+        style="
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 14px;
+          color: #ffffff;
+          width: 210mm;
+          margin-top: 282mm;
+          gap: 18px;
+        "
+      >
+        <span style="color: white; font-size: 18px; font-weight: normal"
+          >Follow Us At</span
+        >
+        <a
+          href="https://www.instagram.com/journeyrouters/?hl=en"
+          target="_blank"
+        >
+          <img
+            src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/instagram.png"
+            alt="Instagram"
+            width="35mm"
+          />
+        </a>
+
+        <a href="https://www.facebook.com/JourneyRouters/" target="_blank">
+          <img
+            src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/facebook.png"
+            alt="Facebook"
+            width="35mm"
+          />
+        </a>
+
+        <a
+          href="https://in.linkedin.com/company/journeyrouters"
+          target="_blank"
+        >
+          <img
+            src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/linkedin.png"
+            alt="LinkedIn"
+            width="35mm"
+          />
+        </a>
+
+        <a href="https://twitter.com/JourneyRouters" target="_blank">
+          <img
+            src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/twiter.png"
+            alt="Twitter"
+            width="35mm"
+          />
+        </a>
+
+        <span style="color: white; font-size: 18px">@journeyrouters</span>
+
+        <a href="https://wa.me/{{customer.phone}}" target="_blank">
+          <img
+            src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/whatApp.png"
+            alt="WhatsApp"
+            style="width: 18mm; margin-left: 5mm; z-index: 999"
+          />
+        </a>
+      </div>
+    </div>
+
+    <!-- ================= PAGE 4 : GOOGLE REVIEWS ================= -->
+    <!-- /* background-image: url(&quot;https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/jrgoogleReview.png&quot;); */ -->
+    <div
+      class="pdf-page"
+      style="
+        width: 210mm;
+        height: 297mm;
+        object-fit: cover;
+        background-size: cover;
+        background-position: center;
+        background-image: url(/jrgoogleReview.png);
+      "
+    >
+      <!-- Footer -->
+      <div
+        style="
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 14px;
+          color: #ffffff;
+          width: 210mm;
+          gap: 18px;
+          background: none;
+          margin-top: 283mm;
+        "
+      >
+        <span style="color: #000; font-size: 18px; font-weight: normal"
+          >Follow Us At</span
+        >
+        <a
+          href="https://www.instagram.com/journeyrouters/?hl=en"
+          target="_blank"
+        >
+          <img
+            src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/instagram.png"
+            alt="Instagram"
+            width="35mm"
+          />
+        </a>
+
+        <a href="https://www.facebook.com/JourneyRouters/" target="_blank">
+          <img
+            src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/facebook.png"
+            alt="Facebook"
+            width="35mm"
+          />
+        </a>
+
+        <a
+          href="https://in.linkedin.com/company/journeyrouters"
+          target="_blank"
+        >
+          <img
+            src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/linkedin.png"
+            alt="LinkedIn"
+            width="35mm"
+          />
+        </a>
+
+        <a href="https://twitter.com/JourneyRouters" target="_blank">
+          <img
+            src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/twiter.png"
+            alt="Twitter"
+            width="35mm"
+          />
+        </a>
+
+        <span style="color: black; font-size: 18px">@journeyrouters</span>
+
+        <a href="https://wa.me/{{customer.phone}}" target="_blank">
+          <img
+            src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/whatApp.png"
+            alt="WhatsApp"
+            style="width: 18mm; margin-left: 5mm; z-index: 999"
+          />
+        </a>
+      </div>
+    </div>
+
+    <!-- ================= PAGE 5 : DAY WISE ITINERARY ================= -->
+    <div class="pdf-page">
+      <div
+        class="page-header"
+        style="
+          width: 210mm;
+          height: 297mm;
+          object-fit: cover;
+          background-image: url('https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/destination/DUBAI/DayWiseItineary.png');
+        "
+      ></div>
+
+      <div
+        style="
+          position: absolute;
+          top: 77mm;
+          left: 10mm;
+          font-size: 16px;
+          display: flex;
+          flex-direction: column;
+          gap: 40px;
+        "
+      >
+        <span style="font-size: 4rem; font-weight: bold"
+          >Day Wise itinerary</span
+        ><br />
+        {{#each itinerary}}
+        <div style="font-size: 25px">DAY {{day}} - {{title}}</div>
+        {{/each}}
+      </div>
+
+      <!-- Footer -->
+      <div
+        style="
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 14px;
+          color: #ffffff;
+          width: 210mm;
+          gap: 18px;
+          background: none;
+        "
+      >
+        <span style="color: white; font-size: 18px; font-weight: normal"
+          >Follow Us At</span
+        >
+        <a
+          href="https://www.instagram.com/journeyrouters/?hl=en"
+          target="_blank"
+        >
+          <img
+            src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/instagram.png"
+            alt="Instagram"
+            width="35mm"
+          />
+        </a>
+
+        <a href="https://www.facebook.com/JourneyRouters/" target="_blank">
+          <img
+            src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/facebook.png"
+            alt="Facebook"
+            width="35mm"
+          />
+        </a>
+
+        <a
+          href="https://in.linkedin.com/company/journeyrouters"
+          target="_blank"
+        >
+          <img
+            src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/linkedin.png"
+            alt="LinkedIn"
+            width="35mm"
+          />
+        </a>
+
+        <a href="https://twitter.com/JourneyRouters" target="_blank">
+          <img
+            src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/twiter.png"
+            alt="Twitter"
+            width="35mm"
+          />
+        </a>
+
+        <span style="color: white; font-size: 18px">@journeyrouters</span>
+
+        <a href="https://wa.me/{{customer.phone}}" target="_blank">
+          <img
+            src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/whatApp.png"
+            alt="WhatsApp"
+            style="width: 18mm; margin-left: 5mm; z-index: 999"
+          />
+        </a>
+      </div>
+    </div>
+
+    <!-- ================= DETAIL ITINERARY ================= -->
+    {{#each itinerary}}
+    <div
+      style="display: flex; flex-direction: column; gap: 20px; height: 397mm;"
+      class="pdf-page"
+    >
+      <div
+        class="page-header"
+        style="
+          background-image: url(&quot;https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/destination/DUBAI/DetailItineary.png&quot;);
+          width: 210mm;
+          object-fit: cover;
+        "
+      ></div>
+
+     <span style="margin-left: 20px;font-size: 4rem; font-weight: bold">Detail itinerary</span
+      <div
+        style="
+          position: absolute;
+          top: 77mm;
+          left: 100mm;
+          font-size: 16px;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+        "
+      >
+        <div
+          style="margin-left: 60mm;width: 120mm; display: flex; flex-direction: column; align-items: center; gap: 20px"
+        >
+          {{#if image}}
+          <div style="color: yellow; font-weight: bold">
+            DAY {{day}} - {{title}}
+          </div>
+          <p style="font-size: 13px; line-height: 1.4">{{description}}</p>
+        </div>
+
+        <!-- Footer -->
+      <div
+        style="
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 14px;
+          color: #ffffff;
+          width: 210mm;
+          gap: 18px;
+          background: none;
+          margin-top: 150mm;
+        "
+      >
+        <span style="color: white; font-size: 18px; font-weight: normal"
+          >Follow Us At</span
+        >
+        <a
+          href="https://www.instagram.com/journeyrouters/?hl=en"
+          target="_blank"
+        >
+          <img
+            src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/instagram.png"
+            alt="Instagram"
+            width="35mm"
+          />
+        </a>
+
+        <a href="https://www.facebook.com/JourneyRouters/" target="_blank">
+          <img
+            src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/facebook.png"
+            alt="Facebook"
+            width="35mm"
+          />
+        </a>
+
+        <a
+          href="https://in.linkedin.com/company/journeyrouters"
+          target="_blank"
+        >
+          <img
+            src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/linkedin.png"
+            alt="LinkedIn"
+            width="35mm"
+          />
+        </a>
+
+        <a href="https://twitter.com/JourneyRouters" target="_blank">
+          <img
+            src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/twiter.png"
+            alt="Twitter"
+            width="35mm"
+          />
+        </a>
+
+        <span style="color: white; font-size: 18px">@journeyrouters</span>
+
+        <a href="https://wa.me/{{customer.phone}}" target="_blank">
+          <img
+            src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/whatApp.png"
+            alt="WhatsApp"
+            style="width: 18mm; margin-left: 5mm; z-index: 999"
+          />
+        </a>
+      </div>
+      </div>
+
+      <img
+        src="{{image}}"
+        style="
+          position: relative;
+          width: 45mm;
+          height: 45mm;
+          border-radius: 50%;
+          object-fit: cover;
+          border: 2px solid red;
+        "
+      />
+      {{/if}}
+    </div>
+    {{/each}}
+
+    <!-- ================= HOTELS ================= -->
+    {{#if flags.hasHotels}} {{#each hotels}}
+    <div style=" height: 297mm;" class="pdf-page">
+    <div
+        class="page-header"
+        style="
+          background-image: url(&quot;https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/hotel_header.png&quot;);
+          "
+      ></div>
+      <span style="color:white 20px;font-size: 4.2rem; font-weight: bold; margin-left: 20px;">Accomodation</span>
+
+      <div style="position: absolute; top: 120mm; left: 70mm; display: flex; flex-direction: column; ">
+        <span style="color: yellow; font-weight: normal; font-size: 1.5rem;">Stay at {{city}}</span>
+        <span style="font-size: 1.5rem;">Hotel - {{name}}</span>
+        <span style="font-size: 1.5rem;">Room - {{roomType}}</span>  
+        <span style="font-size: 1.5rem;"> Category - {{category}} Star</span><br />
+        <span style="font-size: 1.5rem; color: rgb(255, 104, 88);">Check-in - {{checkInDate}}</span>
+        <span style="font-size: 1.5rem; color: rgb(255, 104, 88);">Check-out - {{checkOutDate}}</span>
+      </div>
+
+        <!-- Footer -->
+      <div
+        style="
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 14px;
+          color: #ffffff;
+          width: 210mm;
+          gap: 18px;
+          background: none;
+          margin-top: 160mm;
+        "
+      >
+        <span style="color: white; font-size: 18px; font-weight: normal"
+          >Follow Us At</span
+        >
+        <a
+          href="https://www.instagram.com/journeyrouters/?hl=en"
+          target="_blank"
+        >
+          <img
+            src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/instagram.png"
+            alt="Instagram"
+            width="35mm"
+          />
+        </a>
+
+        <a href="https://www.facebook.com/JourneyRouters/" target="_blank">
+          <img
+            src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/facebook.png"
+            alt="Facebook"
+            width="35mm"
+          />
+        </a>
+
+        <a
+          href="https://in.linkedin.com/company/journeyrouters"
+          target="_blank"
+        >
+          <img
+            src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/linkedin.png"
+            alt="LinkedIn"
+            width="35mm"
+          />
+        </a>
+
+        <a href="https://twitter.com/JourneyRouters" target="_blank">
+          <img
+            src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/twiter.png"
+            alt="Twitter"
+            width="35mm"
+          />
+        </a>
+
+        <span style="color: white; font-size: 18px">@journeyrouters</span>
+
+        <a href="https://wa.me/{{customer.phone}}" target="_blank">
+          <img
+            src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/whatApp.png"
+            alt="WhatsApp"
+            style="width: 18mm; margin-left: 5mm; z-index: 999"
+          />
+        </a>
+      </div>
+    </div>
+    {{/each}} {{/if}}
+
+
+
+    <!-- ================= PAYMENT ================= -->
+    <div
+      class="pdf-page"
+      style="
+        width: 210mm;
+        height: 297mm;
+        object-fit: cover;
+        background-size: cover;
+        background-position: center;
+        background-image: url(/payments.png);
+      "
+    >
+      <!-- Footer -->
+      <div
+        style="
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 14px;
+          color: #ffffff;
+          width: 210mm;
+          gap: 18px;
+          margin-top: 283mm;
+        "
+      >
+        <span style="color: #000; font-size: 18px; font-weight: normal"
+          >Follow Us At</span
+        >
+        <a
+          href="https://www.instagram.com/journeyrouters/?hl=en"
+          target="_blank"
+        >
+          <img
+            src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/instagram.png"
+            alt="Instagram"
+            width="35mm"
+          />
+        </a>
+
+        <a href="https://www.facebook.com/JourneyRouters/" target="_blank">
+          <img
+            src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/facebook.png"
+            alt="Facebook"
+            width="35mm"
+          />
+        </a>
+
+        <a
+          href="https://in.linkedin.com/company/journeyrouters"
+          target="_blank"
+        >
+          <img
+            src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/linkedin.png"
+            alt="LinkedIn"
+            width="35mm"
+          />
+        </a>
+
+        <a href="https://twitter.com/JourneyRouters" target="_blank">
+          <img
+            src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/twiter.png"
+            alt="Twitter"
+            width="35mm"
+          />
+        </a>
+
+        <span style="color: #000; font-size: 18px">@journeyrouters</span>
+
+        <a href="https://wa.me/{{customer.phone}}" target="_blank">
+          <img
+            src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/whatApp.png"
+            alt="WhatsApp"
+            style="width: 18mm; margin-left: 5mm; z-index: 999"
+          />
+        </a>
+      </div>
+    </div>
+
+    <!-- ================= CANCELLATION ================= -->
+    <div
+      class="pdf-page"
+      style="
+       width: 210mm;
+        height: 297mm;
+        object-fit: cover;
+        background-size: cover;
+        background-position: center;
+        background-image: url('https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/destination/DUBAI/CancellationDubai.png');
+     
+      "
+    >
+  <!-- Footer -->
+      <div
+        style="
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 14px;
+          color: #ffffff;
+          width: 210mm;
+          gap: 18px;
+          margin-top: 283mm;
+        "
+      >
+        <span style="color: #000; font-size: 18px; font-weight: normal"
+          >Follow Us At</span
+        >
+        <a
+          href="https://www.instagram.com/journeyrouters/?hl=en"
+          target="_blank"
+        >
+          <img
+            src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/instagram.png"
+            alt="Instagram"
+            width="35mm"
+          />
+        </a>
+
+        <a href="https://www.facebook.com/JourneyRouters/" target="_blank">
+          <img
+            src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/facebook.png"
+            alt="Facebook"
+            width="35mm"
+          />
+        </a>
+
+        <a
+          href="https://in.linkedin.com/company/journeyrouters"
+          target="_blank"
+        >
+          <img
+            src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/linkedin.png"
+            alt="LinkedIn"
+            width="35mm"
+          />
+        </a>
+
+        <a href="https://twitter.com/JourneyRouters" target="_blank">
+          <img
+            src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/twiter.png"
+            alt="Twitter"
+            width="35mm"
+          />
+        </a>
+
+        <span style="color: #000; font-size: 18px">@journeyrouters</span>
+
+        <a href="https://wa.me/{{customer.phone}}" target="_blank">
+          <img
+            src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/whatApp.png"
+            alt="WhatsApp"
+            style="width: 18mm; margin-left: 5mm; z-index: 999"
+          />
+        </a>
+      </div>
+</div>
+
+    <!-- ================= ABOUT ================= -->
+    <div
+      class="pdf-page"
+      style="
+       width: 210mm;
+        height: 297mm;
+        object-fit: cover;
+        background-size: cover;
+        background-position: center;
+        background-image: url('./about.png');
+     
+      "
+    >
+  <!-- Footer -->
+      <div
+        style="
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 14px;
+          color: #ffffff;
+          width: 210mm;
+          gap: 18px;
+          margin-top: 284mm;
+        "
+      >
+        <span style="color: #000; font-size: 18px; font-weight: normal"
+          >Follow Us At</span
+        >
+        <a
+          href="https://www.instagram.com/journeyrouters/?hl=en"
+          target="_blank"
+        >
+          <img
+            src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/instagram.png"
+            alt="Instagram"
+            width="35mm"
+          />
+        </a>
+
+        <a href="https://www.facebook.com/JourneyRouters/" target="_blank">
+          <img
+            src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/facebook.png"
+            alt="Facebook"
+            width="35mm"
+          />
+        </a>
+
+        <a
+          href="https://in.linkedin.com/company/journeyrouters"
+          target="_blank"
+        >
+          <img
+            src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/linkedin.png"
+            alt="LinkedIn"
+            width="35mm"
+          />
+        </a>
+
+        <a href="https://twitter.com/JourneyRouters" target="_blank">
+          <img
+            src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/twiter.png"
+            alt="Twitter"
+            width="35mm"
+          />
+        </a>
+
+        <span style="color: #000; font-size: 18px">@journeyrouters</span>
+
+        <a href="https://wa.me/{{customer.phone}}" target="_blank">
+          <img
+            src="https://journeyrouters-webassets.s3.ap-south-1.amazonaws.com/2025/uploads/whatApp.png"
+            alt="WhatsApp"
+            style="width: 18mm; margin-left: 5mm; z-index: 999"
+          />
+        </a>
+      </div>
+</div>
+  </body>
+</html>
